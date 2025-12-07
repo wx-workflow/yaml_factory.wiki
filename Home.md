@@ -1,1 +1,1 @@
-Welcome to the superyamls wiki!
+[rrfs-workflow YAML style guide](https://github.com/guoqing-noaa/superyamls/wiki/rrfs%E2%80%90workflow-YAML-style-guide)
