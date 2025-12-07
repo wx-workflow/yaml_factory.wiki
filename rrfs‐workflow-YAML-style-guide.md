@@ -16,7 +16,7 @@ Sequences (or lists) have two styles: block style and flow style.
 - Block style sequences need to be indented under the key they belong to.    
 - As what style to be preferred, a thumb of rule is to choose the best readable one, usually the flow style for simple or short sequences (lists); while the block style for complicated or very long sequences.
 ```
-example: [1, 2, 3]
+example: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
 
 state variables:
   - water_vapor_mixing_ratio_wrt_moist_air
