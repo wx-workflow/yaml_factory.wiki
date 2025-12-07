@@ -14,7 +14,7 @@ For Booleans, only `true` and `false` are allowed (no on/off, yes/no, True/False
 Sequences (or lists) have two styles: block style and flow style.  
 - Flow style sequences have space after each comma , and no white space before opening and closing.
 - Block style sequences need to be indented under the key they belong to.    
-- As what style to be preferred, a thumb of rule is to choose the best readable one, usually the flow style for simple or short sequences (lists); while the block style for complicated or very long sequences.
+- Regarding what style to be preferred, a thumb of rule is to choose the best readable one, usually the flow style for simple or short sequences; while the block style for complicated or very long sequences.
 ```
 example: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
 
