@@ -1,3 +1,7 @@
+## References
+- [yamlint Rules](https://yamllint.readthedocs.io/en/stable/rules.html)
+- [An example YAML style guide](https://developers.home-assistant.io/docs/documenting/yaml-style-guide/)
+
 ## Best Practices
 #### 1. Indentation
 An indentation of 2 spaces must be used (no tabs, no more or no less).
@@ -59,7 +63,3 @@ Although templates are powerful, they can be really confusing or hard to underst
 #### 10. YAML is case sensitive, so be mindful of that.
 
 #### 11. Use blank lines to separate YAML sections or blocks
-
-## References
-- [yamlint Rules](https://yamllint.readthedocs.io/en/stable/rules.html)
-- [An example YAML style guide](https://developers.home-assistant.io/docs/documenting/yaml-style-guide/)
