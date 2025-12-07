@@ -6,8 +6,9 @@
 - The indentation level of the comment must match the current indentation level. The comment should be written above the line/block the comment applies to, with an exception that one wants to comment out a YAML block for future usage (but the indentation level should still be kept consistent).    
 - Comments should have a space between the comment hash # and the start of the comment.
 4. Sequences (or lists) have two styles: block style and flow style.     
-- Block style sequences need to be indented under the key they belong to.    
 - Flow style sequences have space after each comma , and no white space before opening and closing.
+- Block style sequences need to be indented under the key they belong to.    
+- As what style to be preferred, a thumb of rule is to choose the best readable one, usually the flow style for simple or short sequences (lists); while the block style for complicated or very long sequences.
 ```
 example: [1, 2, 3]
 
