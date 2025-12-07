@@ -49,6 +49,9 @@ export YT_SPLIT_LEVEL=1
 ./yamltools4jedi/tests/yth jedivar.yaml split
 ```
 5. add or update yaml files in `split.jedivar.yaml/` by comparing them to those in `link2rrfs`
+```
+./vimdiff_yaml split.jedivar.yaml link2rrfs
+```
 
 6. Once it is satisfied, merge the split files into one super file again
 ```
@@ -59,4 +62,4 @@ export YT_PLAIN_PACK=true
 
 7. compare `jedivar_new.yaml` with `jedivar.yaml` for a sanity check
 
-Once everything works as expected, we can copy jedivar_new.yaml to rrfs-workflow/parm and use it to replace `jedivar.yaml` as well.
+Once everything works as expected, we can commit jedivar_new.yaml to rrfs-workflow/parm as jedivar.yaml
