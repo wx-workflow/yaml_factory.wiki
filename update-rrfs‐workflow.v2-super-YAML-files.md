@@ -2,10 +2,10 @@ Better do this in a recursively cloned rrfs-workflow (RDASApp may be needed).
 
 ## Update rrfs‐workflow.v2 super YAML files
 
-1. Go to the rrfs-workflow parm directory:    
+##### 1. Go to the rrfs-workflow parm directory:    
 `cd rrfs-workflow/parm`
 
-2. clone the superyaml repo:
+##### 2. clone the superyamls repo:
 ```
 git clone git@github.com:rrfsx/superyamls
 cd superyamls
@@ -13,13 +13,13 @@ source ush/load_pyDAmonitor.sh
 git checkout -b update  # create a new branch to keep the main branch intact
 ```
 
-3. Make sure superyamls has the latest `jedivar.yaml` and `getkf.yaml`
-If your version is ahead of rrfs-workflow, no need to copy both files from rrfs-workflow
+##### 3. Make sure superyamls has the latest `jedivar.yaml` and `getkf.yaml`    
+**NOTE:** if your version is ahead of rrfs-workflow, no need to copy both files from rrfs-workflow
 ```
 cd rrfs-yaml
 \cp ../../jedivar.yaml .  # "\" is to bypass any cp alias
 \cp ../../getkf.yaml .
-./separate_header_obsSpace.sh  # get headers and obsSpace.yaml
+#./separate_header_obsSpace.sh  # get headers and obsSpace.yaml, this step is only for reference
 
 export YT_DEDENT=fase
 export YT_SPLIT_LEVEL=1
@@ -32,17 +32,17 @@ git add .
 git commit -m "update to the latest rrfs-workflow YAMLs"
 ```
 
-4. Add new observers or update existing observers under `split.jedivar.yaml`
+##### 4. Add new observers or update existing observers under the `split.jedivar.yaml` directory
 ```
 cd split.jedivar.yaml/
 vi obslist.txt
 ```
-- The 'obslist.txt" list the order of observers in the super YAML file.   
-- We need to add the new observer file (such as `satwnd_uv245_270.yaml`) to this directory and then add the obsSpace name (without `.yaml`) in obslist.txt.    
+- The 'obslist.txt" file lists the order of observers in the super YAML file.   
+- We need to add the new observer files (such as `satwnd_uv245_270.yaml`) to this directory and then add corresponding obsSpace names (without `.yaml`) in obslist.txt.    
 
 **Note**: It is preferred to keep satellite radiance observers at the end of super YAML files. So we can add `satwnd_uv245_270` before `amsua_n19`
 
-5. Pack split files into one super YAML file:
+##### 5. Pack split files into one super YAML file:
 ```
 cd .. # be sure we are under the rrfs-yaml directory
 export YT_LIST_INDENT=false
@@ -54,7 +54,7 @@ Now `git status` will show `jedivar.yaml` and `getkf.yaml` has been modified.
 You can use `git diff jedivar.yaml`, `git vimdiff jedivar.yaml`, etc to check whether the differences are expected.    
 Or you can save the original jedivar.yaml as jedivar.yaml.org and then diff two files.
 
-6. commit the changes and copy `jedivar.yaml/getkf.yaml` to rrfs-workflow
+##### 6. commit the changes and copy `jedivar.yaml/getkf.yaml` to rrfs-workflow
 ```
 git add .
 git commit -m "add/update xxxxxx"  # recommend to git push and then create a PR to superyamls
