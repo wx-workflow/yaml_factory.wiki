@@ -1,6 +1,6 @@
 # modifications needed:
 1. `{{distribution}}` <-> `RoundRobin`  
-FYI, rrfs-workflow can change RoundRobin to Halo for getkf_solver automatically, so don't need to have a template here. 
+FYI, rrfs-workflow can change RoundRobin to Halo for getkf_solver automatically, so don't need to have a template placeholder here. 
 
 2. `{{empty_obs_space_action}}` <-> `@emptyObsSpaceAction@`
 
