@@ -1,5 +1,5 @@
 # modifications needed:
-**NOTE**: all the following changes can be done automatically by the `ush/transfer_jcb-rdas_to_rrfs-workflow.py` tool.    
+**NOTE**: all the following modifications can be done automatically by the `ush/transfer_jcb-rdas_to_rrfs-workflow.py` tool. The differences are listed here just for awareness.    
 
 1. `{{distribution}}` <-> `RoundRobin`  
 FYI, rrfs-workflow can change RoundRobin to Halo for getkf_solver automatically, so don't need to have a template placeholder here. 
