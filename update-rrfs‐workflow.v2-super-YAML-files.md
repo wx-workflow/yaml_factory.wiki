@@ -65,7 +65,7 @@ cd ../..
 # git add, git commit, git push in rrfs-workflow for the new YAML files.
 ```
 
-## Transfer jcb-rdas for rrfs-workflow
+## Transfer jcb-rdas to rrfs-workflow
 rrfs-workflow shares most YAML parts with jcb-rdas, but there are still some differences.    
 Check [this wiki page](https://github.com/RRFSx/superyamls/wiki/obsSpace-YAML-differences-between-rrfs%E2%80%90workflow-(v2)-and-jcb%E2%80%90rdas) for more details. We plan to minimize the differences in the future, but some differences will remain.
 
