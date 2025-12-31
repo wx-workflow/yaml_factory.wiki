@@ -2,7 +2,7 @@ Better to do this in a recursively cloned rrfs-workflow (RDASApp will be needed 
 
 ## Update rrfs‐workflow.v2 super YAML files
 
-#### 1. Go to the rrfs-workflow parm directory:    
+#### 1. Clone the latest rrfs-workflow and go to the `parm` directory:    
 `cd rrfs-workflow/parm`
 
 #### 2. clone the superyamls repo:
@@ -14,14 +14,12 @@ git checkout -b update  # create a new branch to keep the main branch intact
 ```
 
 #### 3. Make sure superyamls match those in the latest rrfs-worklow.    
-**NOTE:** if your version is ahead of rrfs-workflow, no need to copy from rrfs-workflow
 ```
 cd rrfs-yaml
-\cp ../../jedivar.yaml .  # "\" is to bypass any cp alias
-\cp ../../getkf.yaml .
-##./separate_header_obsSpace.sh  # get headers and obsSpace.yaml, this step is only for reference
+./copy_from_workflow.sh
 
-
+export YT_DEDENT=fase
+export YT_SPLIT_LEVEL=1
 ./yth jedivar.yaml split
 ```
 
@@ -55,7 +53,7 @@ Or you can save the original jedivar.yaml as jedivar.yaml.org and then diff two 
 
 #### 6. commit the changes to the `superyamls` repo; and copy `jedivar.yaml/getkf.yaml` to rrfs-workflow
 ```
-git add .
+git add *.yaml split.jedivar.yaml
 git commit -m "add/update xxxxxx"  # recommend to git push and then create a PR to the superyamls repo
 
 cp jedivar.yaml ../..
