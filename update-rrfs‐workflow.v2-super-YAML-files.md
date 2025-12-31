@@ -19,10 +19,9 @@ git checkout -b update  # create a new branch to keep the main branch intact
 cd rrfs-yaml
 \cp ../../jedivar.yaml .  # "\" is to bypass any cp alias
 \cp ../../getkf.yaml .
-#./separate_header_obsSpace.sh  # get headers and obsSpace.yaml, this step is only for reference
+##./separate_header_obsSpace.sh  # get headers and obsSpace.yaml, this step is only for reference
 
-export YT_DEDENT=fase
-export YT_SPLIT_LEVEL=1
+
 ./yth jedivar.yaml split
 ```
 
