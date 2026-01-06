@@ -14,5 +14,5 @@ window_begin -> THINNING_TIME_MIN
 window_end -> THINNING_TIME_MAX
 ```
 ```
-rm main.yaml.j2
+rm main.yaml.j2  obslist.txt  tmp.sh
 ```
