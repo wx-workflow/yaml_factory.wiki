@@ -13,3 +13,6 @@ window_length -> THINNING_TIME_MESH
 window_begin -> THINNING_TIME_MIN
 window_end -> THINNING_TIME_MAX
 ```
+```
+rm main.yaml.j2
+```
