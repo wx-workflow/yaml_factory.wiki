@@ -6,3 +6,8 @@ for myyaml in *.yaml; do
   sed -i -e "s/@emptyObsSpaceAction@/{{emptyObsSpaceAction}}/g" -e "s/@analysisDate@/{{analysisDate}}/g" ${myyaml}.j2
 done
 ```
+
+
+window_length -> THINNING_TIME_MESH
+window_begin -> THINNING_TIME_MIN
+window_end -> THINNING_TIME_MAX
