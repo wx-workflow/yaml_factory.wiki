@@ -1,4 +1,4 @@
-## Update workflow super YAML files
+## I. Update workflow super YAML files
 We utilize pyDAmonitor to facilitate updating workflow super YAML files (jedivar.yaml, getkf.yaml, hofx.yaml).
 #### 1. Clone pyDAmonitor and run `ush/yaml_factory.sh`
 ```
@@ -41,7 +41,7 @@ git commit -m "add/update xxxxxx"  # recommend to git push and then create a PR 
 ```
 Copy updated `jedivar.yaml, getkf.yaml` to rrfs-workflow and create a PR to commit the changes.
 
-## Transfer jcb-rdas to the workflow
+## II. Transfer jcb-rdas to the workflow
 The workflow shares most YAML parts with jcb-rdas, but there are still some differences.    
 Check [this wiki page](https://github.com/wx-workflow/yaml_factory/wiki/obsSpace-YAML-differences-between-workflow-and-jcb%E2%80%90rdas) for more details. We plan to minimize the differences in the future, but some differences will remain.
 
