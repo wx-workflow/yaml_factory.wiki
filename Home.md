@@ -1,5 +1,5 @@
-[rrfs-workflow YAML style guide](https://github.com/RRFSx/superyamls/wiki/rrfs%E2%80%90workflow-YAML-style-guide)
+[update super YAML files](update-rrfs%E2%80%90workflow.v2-super-YAML-files)
 
-[obsSpace YAML differences between rrfs‐workflow (v2) and jcb‐rdas](https://github.com/RRFSx/superyamls/wiki/obsSpace-YAML-differences-between-rrfs%E2%80%90workflow-(v2)-and-jcb%E2%80%90rdas)
+[workflow YAML style guide](rrfs%E2%80%90workflow-YAML-style-guide)
 
-[update rrfs‐workflow.v2 super YAML files](https://github.com/RRFSx/superyamls/wiki/update-rrfs%E2%80%90workflow.v2-super-YAML-files)
+[obsSpace YAML differences between workflow and jcb‐rdas](obsSpace-YAML-differences-between-rrfs%E2%80%90workflow-(v2)-and-jcb%E2%80%90rdas)
