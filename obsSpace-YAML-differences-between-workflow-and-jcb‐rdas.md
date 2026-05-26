@@ -1,5 +1,5 @@
 # modifications needed:
-**NOTE**: all the following modifications can be done automatically by the `ush/transfer_jcb-rdas_to_rrfs-workflow.py` tool. The differences are listed here just for awareness.    
+**NOTE**: all the following modifications can be done automatically by the `ush/convert_jcb-rdas_to_yamlfab.py` tool. The differences are listed here just for awareness.    
 
 1. `{{distribution}}` <-> `RoundRobin`  
 FYI, rrfs-workflow can change RoundRobin to Halo for getkf_solver automatically, so don't need to have a template placeholder here. 
@@ -30,6 +30,3 @@ FYI, rrfs-workflow can change RoundRobin to Halo for getkf_solver automatically,
 &abi_g16_use_flag_clddet {{abi_use_flag_clddet}}
 {{abi_obserr_bound_max}}
 ```
-
-Note: 
-1. rrfs-workflow will transition to use `{{..}}` in the near future so as to be consistent with JCB, but at this time, we still use `@..@`.
