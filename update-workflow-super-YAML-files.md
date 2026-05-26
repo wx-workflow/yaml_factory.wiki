@@ -1,47 +1,30 @@
-Better to do this in a recursively cloned rrfs-workflow (RDASApp will be needed if to transfer YAMLs from jcb-rdas).
-
-## Update rrfs‐workflow.v2 super YAML files
-
-#### 1. Clone the latest rrfs-workflow and go to the `parm` directory:    
-`cd rrfs-workflow/parm`
-
-#### 2. clone the superyamls repo:
+## Update workflow super YAML files
+We utilize pyDAmonitor to facilitate updating workflow super YAML files (jedivar.yaml, getkf.yaml, hofx.yaml).
+#### 1. Clone pyDAmonitor and run `ush/yaml_factory.sh`
 ```
-git clone git@github.com:rrfsx/superyamls
-cd superyamls
-source ush/load_pyDAmonitor.sh
-git checkout -b update  # create a new branch to keep the main branch intact
+git clone https://github.com/pyDAmonitor/pyDAmonitor.git
+cd pyDAmonitor
+source ush/yaml_factory.sh
 ```
+This clones the `yaml_factory` repo, light-weight `rrfs-workflow` and its associated `RDASApp` under the hood.    
+It also syncs the latest workflow super YAML files to the `yaml_factory/factory` directory.
+This get things read for further work.
 
-#### 3. Make sure superyamls match those in the latest rrfs-worklow.    
-```
-cd rrfs-yaml
-./copy_from_workflow.sh
-
-export YT_DEDENT=fase
-export YT_SPLIT_LEVEL=1
-./yth jedivar.yaml split
-```
-
-Run "git status", if it returns any differences, commit them first:
-```
-git add .
-git commit -m "updates to match the latest rrfs-workflow YAMLs"
-```
-
-#### 4. Add new observers or update existing observers under the `split.jedivar.yaml/` directory
+#### 2. Add new observers or update existing observers under the `split.jedivar.yaml/` directory
 ```
 cd split.jedivar.yaml/
 vi obslist.txt
 ```
 - The 'obslist.txt" file lists the order of observers in the super YAML file.   
-- We need to add the new observer files (such as `satwnd_uv245_270.yaml`) to this directory and also add corresponding obsSpace names (without `.yaml`) into obslist.txt.    
+- We need to add the new observer files (such as `satwnd_uv245_270.yaml`) to the `split.jedivar.yaml/` directory.
+- We also need to add corresponding obsSpace names (without `.yaml`) into `obslist.txt`.    
 
-**Note**: It is preferred to keep satellite radiance observers at the end of super YAML files. So we can add `satwnd_uv245_270` before `amsua_n19`
+**Note**: It is preferred to keep satellite radiance observers at the end of super YAML files.   
+For example, we may add `satwnd_uv245_270` before `amsua_n19`
 
-#### 5. Pack split files into one super YAML file:
+#### 3. Pack split files into one super YAML file:
 ```
-cd .. # be sure we are under the rrfs-yaml directory
+cd factory # be sure we are under the factory/ directory
 export YT_LIST_INDENT=false
 export YT_PLAIN_PACK=true
 ./yth split.jedivar.yaml  pack  jedivar.yaml
@@ -51,50 +34,44 @@ Now `git status` will show `jedivar.yaml` and `getkf.yaml` has been modified.
 You can use `git diff jedivar.yaml`, `git vimdiff jedivar.yaml`, etc to check whether the differences are expected.    
 Or you can save the original jedivar.yaml as jedivar.yaml.org and then diff two files.
 
-#### 6. commit the changes to the `superyamls` repo; and copy `jedivar.yaml/getkf.yaml` to rrfs-workflow
+#### 4. commit the changes to the `yaml_factory` repo; and then copy `jedivar.yaml/getkf.yaml` to rrfs-workflow
 ```
 git add *.yaml split.jedivar.yaml
 git commit -m "add/update xxxxxx"  # recommend to git push and then create a PR to the superyamls repo
-
-cp jedivar.yaml ../..
-cp getkf.yaml ../..
-cd ../..
-# git add, git commit, git push in rrfs-workflow for the new YAML files.
 ```
+Copy updated `jedivar.yaml, getkf.yaml` to rrfs-workflow and create a PR to commit the changes.
 
-## Transfer jcb-rdas to rrfs-workflow
-rrfs-workflow shares most YAML parts with jcb-rdas, but there are still some differences.    
-Check [this wiki page](https://github.com/RRFSx/superyamls/wiki/obsSpace-YAML-differences-between-rrfs%E2%80%90workflow-(v2)-and-jcb%E2%80%90rdas) for more details. We plan to minimize the differences in the future, but some differences will remain.
+## Transfer jcb-rdas to the workflow
+The workflow shares most YAML parts with jcb-rdas, but there are still some differences.    
+Check [this wiki page](https://github.com/wx-workflow/yaml_factory/wiki/obsSpace-YAML-differences-between-workflow-and-jcb%E2%80%90rdas) for more details. We plan to minimize the differences in the future, but some differences will remain.
 
-#### 1. Transfer `jcb-rdas/` observers to `jcb-obs1/`:
+#### 1. Transfer `jcb-rdas/` observers to `transition1/`:
 ```
-cd superyamls # make sure we are at the top level directory of superyamls
-vi ush/transfer_jcb-rdas_to_rrfs-workflow.py  # add new observers to the header part of this file if needed
-ush/transfer_jcb-rdas_to_rrfs-workflow.py
+cd yaml_factory # make sure we are at the top level directory of yaml_factory
+# vi convert_jcb-rdas_to_yamlfab.py  # add new observers to the header part of this file if needed
+convert_jcb-rdas_to_yamlfab.py
 ```
-`jcb-obs1/` and `link2rrfs/` will be generated under the current directory (`jcb-obs1/` keeps the original file names while `link2rrfs/` changes the file names based on the rrfs-workflow naming convention).    
+`transition1/` and `trasition2/` will be generated under the current directory (`transition1/` keeps the original file names but the file contents have been modified to match the workflow style. `transition2/` changes the file names based on the workflow naming convention).    
 
 You may use the following command to compare all differences, observer by observer (i.e. doing vimdiff ~60 times).    
 ```
 ush/vimdiff1_yaml
 ```
 However, if you only work on a few observers or only add new observers, you don't need to run the above command.    
-You may vimdiff a file between jcb-rdas/ and jcb-obs1/ directly.
+You may vimdiff a file between jcb-rdas/ and transition1/ directly.
 
  
 #### 2. Compare with observers in the current rrfs-workflow
-Assume you have generated split yaml files in step 3 in the first section. If not, go back to that step.      
-transfer_jcb-rdas_to_rrfs-workflow.py links jcb-obs1/ to the rrfs-workflow naming convention under link2rrfs/.   
-
-You can then vimdiff the same files under `split.jedivar.yaml` and `link2rrfs` separately.    
+Assume you have generated split yaml files in step 2 in the first section.      
+You can then vimdiff the same files under `split.jedivar.yaml` and `transition2` separately.    
 For example:
 ```
-vimdiff rrfs-yaml/split.jedivar.yaml/aircar_t133.yaml link2rrfs/.
+vimdiff factory/split.jedivar.yaml/aircar_t133.yaml transition2/.
 ```
-This will show the differences and you can decide what changes to be incorporated into `split.jedivar.yaml/`.   
+This will show the differences and help decide what changes to be incorporated into `split.jedivar.yaml/`.   
 
 You may also use the follow commands to compare all observers (doing vimdiff ~60 times) one by one:
 ```
-./vimdiff1_yaml rrfs-yaml/split.jedivar.yaml link2rrfs
+./vimdiff1_yaml factory/split.jedivar.yaml transition2
 ```
-Once we are good about changes under `split.jedivar.yaml/`, we can go to `rrfs-yaml` and follow step 5 in the first section to pack split files into one super YAML file.
+Once we are good about changes under `split.jedivar.yaml/`, we can go to the `factory/` directory and follow step 5 in the first section to pack split files into one super YAML file.
