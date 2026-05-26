@@ -6,20 +6,21 @@ git clone https://github.com/pyDAmonitor/pyDAmonitor.git
 cd pyDAmonitor
 source ush/yaml_factory.sh
 ```
-This clones the `yaml_factory` repo, light-weight `rrfs-workflow` and its associated `RDASApp` under the hood.    
-It also syncs the latest workflow super YAML files to the `yaml_factory/factory` directory.
-This get things read for further work.
+`ush/yaml_factory.sh` clones the `yaml_factory` repo, light-weighted `rrfs-workflow` and its associated `RDASApp` automatcially.    
+It also syncs the latest workflow super YAML files to the `yaml_factory/factory` directory.    
+This gets things ready for the subsequent work.
 
-#### 2. Add new observers or update existing observers under the `split.jedivar.yaml/` directory
+#### 2. Update observers or add new ones under the `split.jedivar.yaml/` directory
 ```
 cd split.jedivar.yaml/
 vi obslist.txt
 ```
-- The 'obslist.txt" file lists the order of observers in the super YAML file.   
-- We need to add the new observer files (such as `satwnd_uv245_270.yaml`) to the `split.jedivar.yaml/` directory.
-- We also need to add corresponding obsSpace names (without `.yaml`) into `obslist.txt`.    
+- The 'obslist.txt" file lists available observers in the super YAML files. 
+- We can modify individual observers accordingly.     
+- We can add the new observer files (such as `satwnd_uv245_270.yaml`) to the `split.jedivar.yaml/` directory.
+- For new observers, we need to add corresponding obsSpace names (without the `.yaml` suffix) into `obslist.txt`.     
 
-**Note**: It is preferred to keep satellite radiance observers at the end of super YAML files.   
+**Note**: It is preferred to keep satellite radiance observers at the end of `obslist.txt`.   
 For example, we may add `satwnd_uv245_270` before `amsua_n19`
 
 #### 3. Pack split files into one super YAML file:
@@ -39,7 +40,7 @@ Or you can save the original jedivar.yaml as jedivar.yaml.org and then diff two 
 git add *.yaml split.jedivar.yaml
 git commit -m "add/update xxxxxx"  # recommend to git push and then create a PR to the superyamls repo
 ```
-Copy updated `jedivar.yaml, getkf.yaml` to rrfs-workflow and create a PR to commit the changes.
+Copy new `jedivar.yaml, getkf.yaml` to rrfs-workflow and create a PR to commit the changes.
 
 ## II. Transfer jcb-rdas to the workflow
 The workflow shares most YAML parts with jcb-rdas, but there are still some differences.    
@@ -74,4 +75,4 @@ You may also use the follow commands to compare all observers (doing vimdiff ~60
 ```
 ./vimdiff1_yaml factory/split.jedivar.yaml transition2
 ```
-Once we are good about changes under `split.jedivar.yaml/`, we can go to the `factory/` directory and follow step 5 in the first section to pack split files into one super YAML file.
+Once we are good about changes under `split.jedivar.yaml/`, we can go to the `factory/` directory and follow step 3 in the first section to pack split files into one super YAML file.
