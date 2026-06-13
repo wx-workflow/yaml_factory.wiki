@@ -12,7 +12,7 @@ This gets things ready for the subsequent work.
 
 #### 2. Update observers or add new ones under the `split.jedivar.yaml/` directory
 ```
-cd split.jedivar.yaml/
+cd split1.jedivar.yaml/
 vi obslist.txt
 ```
 - The 'obslist.txt" file lists available observers in the super YAML files. 
@@ -26,7 +26,7 @@ For example, we may add `satwnd_uv245_270` before `amsua_n19`
 #### 3. Pack split files into one super YAML file:
 ```
 cd factory # be sure we are under the factory/ directory
-./yj split.jedivar.yaml  pack  jedivar.yaml
+yj split1.jedivar.yaml  pack  jedivar.yaml
 ```
 Now `git status` will show `jedivar.yaml` has been modified.     
 You can use `git diff jedivar.yaml` to check whether the differences are expected.    
@@ -34,10 +34,21 @@ Or you can save the original jedivar.yaml as jedivar.yaml.org and then diff two 
 
 #### 4. commit the changes to the `yaml_factory` repo; and then copy `jedivar.yaml` to rrfs-workflow
 ```
-git add jedivar.yaml split.jedivar.yaml
+git add jedivar.yaml split1.jedivar.yaml
 git commit -m "add/update xxxxxx"  # recommend to git push and then create a PR to the yaml_factory repo
 ```
 Copy new `jedivar.yaml` to rrfs-workflow and create a PR to commit the changes.
+
+#### 5. [advanced topic] split super YAML files to observers and filters to facilitate working on individual filters
+```
+cd factory
+yj jedivar.yaml split2
+```
+This will split jedivar.yaml into a directory split2.jedivar.yaml/ where each observer corresponds to a directory and under each observer directory, each filter is a separate YAML files.    
+This enables one to focus on working on individual filters.     
+If we want to add/remove a filter, we need to modify the `filterlist.txt` file. `yj` will assemble the super YAML file based on this file.   
+After all changes, we can run `yj split2.jedivar.yaml/ pack jedivar.yaml` to generate a new super YAML file.   
+Then it is always good to run `yj jedivar.yaml split1` to update split1.jedivar.yaml/ directory again and commit changes to the yaml_factory repo.
 
 ## II. Transfer jcb-rdas to the workflow WYSIWYG style
 The workflow WYSIWYG style shares most YAML parts with jcb-rdas, but there are still some differences.    
