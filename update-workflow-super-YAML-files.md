@@ -42,17 +42,19 @@ git commit -m "add/update xxxxxx"  # recommend to git push and then create a PR 
 ```
 Copy new `jedivar.yaml, getkf.yaml` to rrfs-workflow and create a PR to commit the changes.
 
-## II. Transfer jcb-rdas to the workflow
-The workflow shares most YAML parts with jcb-rdas, but there are still some differences.    
+## II. Transfer jcb-rdas to the workflow WYSIWYG style
+The workflow WYSIWYG style shares most YAML parts with jcb-rdas, but there are still some differences.    
 Check [this wiki page](https://github.com/wx-workflow/yaml_factory/wiki/obsSpace-YAML-differences-between-workflow-and-jcb%E2%80%90rdas) for more details. We plan to minimize the differences in the future, but some differences will remain.
 
-#### 1. Transfer `jcb-rdas/` observers to `transition1/`:
+#### 1. Transfer `jcb-rdas/` observers to `transition1/` and `transition2/`:
 ```
 cd yaml_factory # make sure we are at the top level directory of yaml_factory
-# vi convert_jcb-rdas_to_yamlfab.py  # add new observers to the header part of this file if needed
-convert_jcb-rdas_to_yamlfab.py
+# vi ush/convert_jcb-rdas_to_yaml_factory.py  # add new observers to the header part of this file if needed
+ush/convert_jcb-rdas_to_yaml_factory.py
 ```
-`transition1/` and `trasition2/` will be generated under the current directory (`transition1/` keeps the original file names but the file contents have been modified to match the workflow style. `transition2/` changes the file names based on the workflow naming convention).    
+`transition1/` and `trasition2/` will be generated under the current directory 
+- `transition1/` keeps the original file names but the file contents have been modified to match the workflow WYSIWYG style
+- `transition2/` links everything under transition1/ to the workflow WYSIWYG style file names.    
 
 You may use the following command to compare all differences, observer by observer (i.e. doing vimdiff ~60 times).    
 ```
@@ -62,7 +64,7 @@ However, if you only work on a few observers or only add new observers, you don'
 You may vimdiff a file between jcb-rdas/ and transition1/ directly.
 
  
-#### 2. Compare with observers in the current rrfs-workflow
+#### 2. Compare with observers in the current rrfs-workflow (WYSIWYG style)
 Assume you have generated split yaml files in step 2 in the first section.      
 You can then vimdiff the same files under `split.jedivar.yaml` and `transition2` separately.    
 For example:
