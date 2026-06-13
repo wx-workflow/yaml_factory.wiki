@@ -26,21 +26,18 @@ For example, we may add `satwnd_uv245_270` before `amsua_n19`
 #### 3. Pack split files into one super YAML file:
 ```
 cd factory # be sure we are under the factory/ directory
-export YT_LIST_INDENT=false
-export YT_PLAIN_PACK=true
-./yth split.jedivar.yaml  pack  jedivar.yaml
-./obs_jedivar_to_getkf.sh  # copy obsSpace from jedivar.yaml to getkf.yaml, the step is needed at the moment
+./yj split.jedivar.yaml  pack  jedivar.yaml
 ```
-Now `git status` will show `jedivar.yaml` and `getkf.yaml` has been modified.     
-You can use `git diff jedivar.yaml`, `git vimdiff jedivar.yaml`, etc to check whether the differences are expected.    
+Now `git status` will show `jedivar.yaml` has been modified.     
+You can use `git diff jedivar.yaml` to check whether the differences are expected.    
 Or you can save the original jedivar.yaml as jedivar.yaml.org and then diff two files.
 
-#### 4. commit the changes to the `yaml_factory` repo; and then copy `jedivar.yaml/getkf.yaml` to rrfs-workflow
+#### 4. commit the changes to the `yaml_factory` repo; and then copy `jedivar.yaml` to rrfs-workflow
 ```
-git add *.yaml split.jedivar.yaml
-git commit -m "add/update xxxxxx"  # recommend to git push and then create a PR to the superyamls repo
+git add jedivar.yaml split.jedivar.yaml
+git commit -m "add/update xxxxxx"  # recommend to git push and then create a PR to the yaml_factory repo
 ```
-Copy new `jedivar.yaml, getkf.yaml` to rrfs-workflow and create a PR to commit the changes.
+Copy new `jedivar.yaml` to rrfs-workflow and create a PR to commit the changes.
 
 ## II. Transfer jcb-rdas to the workflow WYSIWYG style
 The workflow WYSIWYG style shares most YAML parts with jcb-rdas, but there are still some differences.    
