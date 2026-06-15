@@ -40,14 +40,14 @@ update `filter files, obsmain.yaml, filterlist.txt; main.yaml, obslist.txt` as n
 #### 3.1 if you update `split1.jedivar.yaml` in step 2:
 ```
 cd factory # be sure we are under the factory/ directory
-yj split1.jedivar.yaml  pack  jedivar.yaml
-yj jedivar.yaml split2
+yj pack split1.jedivar.yaml/  jedivar.yaml
+yj split2 jedivar.yaml
 ```
 #### 3.2 if you update `split2.jedivar.yaml` in step 2:
 ```
 cd factory # be sure we are under the factory/ directory
-yj split2.jedivar.yaml  pack  jedivar.yaml
-yj jedivar.yaml split1
+yj pack split2.jedivar.yaml/  jedivar.yaml
+yj split1 jedivar.yaml
 ```
 Now `git status` will show `jedivar.yaml`and split directories have been modified.     
 You can use `git diff jedivar.yaml` to check whether the differences are expected.    
